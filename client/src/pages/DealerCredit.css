@@ -1,0 +1,313 @@
+.dealer-credit-page {
+    min-height: 100vh;
+    padding: 42px 50px;
+    background: #f5f7fa;
+    color: #172b2f;
+}
+
+.dealer-credit-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.dealer-credit-label {
+    color: #0f9d8c;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.dealer-credit-header h1 {
+    margin: 7px 0;
+    color: #102a43;
+    font-size: 32px;
+}
+
+.dealer-credit-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 14px;
+}
+
+.dealer-credit-badge {
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: #e8f7f4;
+    color: #087f72;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.dealer-credit-form {
+    max-width: 1050px;
+}
+
+.dealer-card {
+    margin-bottom: 20px;
+    padding: 30px;
+    border: 1px solid #e4e9ef;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow:
+        0 8px 25px rgba(15, 23, 42, 0.05);
+}
+
+.dealer-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.dealer-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    border-radius: 14px;
+
+    background: #e7f7f4;
+    color: #0f9d8c;
+
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.dealer-icon.soft {
+    background: #edf2f7;
+    color: #52606d;
+}
+
+.dealer-card-heading h2 {
+    margin: 0;
+    color: #102a43;
+    font-size: 20px;
+}
+
+.dealer-card-heading p {
+    margin: 5px 0 0;
+    color: #718096;
+    font-size: 13px;
+}
+
+.dealer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.dealer-full {
+    grid-column: 1 / -1;
+}
+
+.dealer-field label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #183b56;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.dealer-field input,
+.dealer-card textarea {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 14px 15px;
+
+    border: 1px solid #d6e0e7;
+    border-radius: 11px;
+
+    background: #f9fbfc;
+
+    color: #102a43;
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.2s;
+}
+
+.dealer-field input:focus,
+.dealer-card textarea:focus {
+    border-color: #0f9d91;
+    background: #ffffff;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(15, 157, 145, 0.12);
+}
+
+.dealer-input-money {
+    position: relative;
+}
+
+.dealer-input-money span {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    color: #64748b;
+    font-weight: 700;
+}
+
+.dealer-input-money input {
+    padding-left: 34px;
+}
+
+.dealer-card textarea {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.dealer-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 20px;
+    padding: 24px 30px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #102a43,
+            #0f766e
+        );
+
+    color: white;
+}
+
+.dealer-summary div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.dealer-summary span {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dealer-summary strong {
+    font-size: 28px;
+}
+
+.dealer-summary p {
+    max-width: 300px;
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.dealer-message {
+    margin-bottom: 20px;
+    padding: 13px 16px;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dealer-message.success {
+    background: #eaf8f4;
+    color: #087f72;
+    border: 1px solid #c8eee5;
+}
+
+.dealer-message.error {
+    background: #fff1f2;
+    color: #be123c;
+    border: 1px solid #ffd5dc;
+}
+
+.dealer-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-bottom: 30px;
+}
+
+.dealer-cancel,
+.dealer-submit {
+    padding: 13px 22px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.dealer-cancel {
+    border: 1px solid #d6e0e7;
+    background: white;
+    color: #52606d;
+}
+
+.dealer-submit {
+    border: none;
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0f766e,
+            #0d9488
+        );
+}
+
+.dealer-submit:hover {
+    transform: translateY(-1px);
+}
+
+.dealer-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 750px) {
+    .dealer-credit-page {
+        padding: 30px 20px;
+    }
+
+    .dealer-credit-header {
+        flex-direction: column;
+    }
+
+    .dealer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dealer-full {
+        grid-column: auto;
+    }
+
+    .dealer-summary {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dealer-actions {
+        flex-direction: column-reverse;
+    }
+
+    .dealer-cancel,
+    .dealer-submit {
+        width: 100%;
+    }
+}

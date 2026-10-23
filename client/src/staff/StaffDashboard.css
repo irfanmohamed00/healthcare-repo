@@ -1,0 +1,515 @@
+/* =========================
+   STAFF DASHBOARD
+========================= */
+
+.staff-dashboard {
+    min-height: 100vh;
+
+    padding: 50px;
+
+    background: #f5f7fa;
+
+    color: #102a43;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.staff-hero {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+    padding: 40px;
+
+    margin-bottom: 35px;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #12344d,
+            #0f766e
+        );
+
+    color: white;
+
+    box-shadow:
+        0 15px 35px
+        rgba(15, 118, 110, 0.18);
+}
+
+
+/* HERO LABEL */
+
+.staff-hero-label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color:
+        rgba(255, 255, 255, 0.68);
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+
+/* HERO TITLE */
+
+.staff-hero h1 {
+    margin: 0 0 8px;
+
+    font-size: 32px;
+
+    line-height: 1.2;
+}
+
+
+/* HERO DESCRIPTION */
+
+.staff-hero p {
+    margin: 0;
+
+    color:
+        rgba(255, 255, 255, 0.72);
+
+    font-size: 15px;
+}
+
+
+/* =========================
+   DAILY ENTRY HEADER BUTTON
+========================= */
+
+.staff-daily-button {
+    flex-shrink: 0;
+
+    padding: 15px 22px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: white;
+
+    color: #087f72;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.staff-daily-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================
+   ACTION GRID
+========================= */
+
+.staff-action-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================
+   ACTION CARD
+========================= */
+
+.staff-action-card {
+    display: flex;
+
+    gap: 22px;
+
+    padding: 30px;
+
+    background: white;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 25px
+        rgba(15, 23, 42, 0.05);
+
+    transition: all 0.2s ease;
+}
+
+.staff-action-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 14px 30px
+        rgba(15, 23, 42, 0.08);
+}
+
+
+/* =========================
+   ACTION ICON
+========================= */
+
+.staff-action-icon {
+    width: 55px;
+
+    height: 55px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 15px;
+
+    font-size: 22px;
+
+    font-weight: 800;
+}
+
+
+/* DAILY ICON */
+
+.daily-icon {
+    background: #e5f7f3;
+
+    color: #0f9d8c;
+}
+
+
+/* CREDIT ICON */
+
+.credit-icon {
+    background: #fff3df;
+
+    color: #d97706;
+}
+
+
+/* =========================
+   ACTION CONTENT
+========================= */
+
+.staff-action-content {
+    min-width: 0;
+
+    flex: 1;
+}
+
+
+/* CARD LABEL */
+
+.staff-card-label {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #718096;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.2px;
+}
+
+
+/* CARD TITLE */
+
+.staff-action-content h2 {
+    margin: 0 0 6px;
+
+    color: #102a43;
+
+    font-size: 21px;
+}
+
+
+/* CARD DESCRIPTION */
+
+.staff-action-content p {
+    margin: 0 0 20px;
+
+    color: #718096;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================
+   BUTTON GROUP
+========================= */
+
+.staff-button-group {
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+
+/* =========================
+   PRIMARY BUTTON
+========================= */
+
+.staff-primary-button {
+    padding: 12px 18px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #0f9d8c;
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.staff-primary-button:hover {
+    background: #087f72;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================
+   SECONDARY BUTTON
+========================= */
+
+.staff-secondary-button {
+    padding: 12px 18px;
+
+    border: 1px solid #d6e0e7;
+
+    border-radius: 10px;
+
+    background: white;
+
+    color: #102a43;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.staff-secondary-button:hover {
+    background: #f0faf8;
+
+    border-color: #0f9d8c;
+
+    color: #087f72;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 4px 10px
+        rgba(15, 157, 140, 0.08);
+}
+
+
+/* =========================
+   INFORMATION SECTION
+========================= */
+
+.staff-info-section {
+    margin-top: 10px;
+}
+
+
+/* INFORMATION CARD */
+
+.staff-info-card {
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 22px 25px;
+
+    background: white;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 6px 20px
+        rgba(15, 23, 42, 0.04);
+}
+
+
+/* INFORMATION ICON */
+
+.staff-info-icon {
+    width: 40px;
+
+    height: 40px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #e7f7f4;
+
+    color: #0f9d8c;
+
+    font-weight: 800;
+}
+
+
+/* INFORMATION TITLE */
+
+.staff-info-card h3 {
+    margin: 0 0 5px;
+
+    color: #102a43;
+
+    font-size: 15px;
+}
+
+
+/* INFORMATION DESCRIPTION */
+
+.staff-info-card p {
+    margin: 0;
+
+    color: #718096;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+
+    .staff-dashboard {
+        padding: 35px 25px;
+    }
+
+    .staff-action-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .staff-dashboard {
+        padding: 20px 15px;
+    }
+
+
+    .staff-hero {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        padding: 28px;
+
+        border-radius: 18px;
+    }
+
+
+    .staff-hero h1 {
+        font-size: 26px;
+    }
+
+
+    .staff-daily-button {
+        width: 100%;
+    }
+
+
+    .staff-action-card {
+        flex-direction: column;
+
+        padding: 24px;
+    }
+
+
+    .staff-button-group {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        width: 100%;
+    }
+
+
+    .staff-primary-button,
+    .staff-secondary-button {
+        width: 100%;
+
+        text-align: center;
+    }
+
+
+    .staff-info-card {
+        align-items: flex-start;
+
+        padding: 20px;
+    }
+
+}

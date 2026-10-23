@@ -1,0 +1,290 @@
+/* ========================================
+   PAYMENT MODAL
+======================================== */
+
+.payment-modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(15, 23, 42, 0.55);
+
+    backdrop-filter: blur(4px);
+}
+
+.payment-modal {
+    width: 100%;
+    max-width: 520px;
+
+    max-height: 90vh;
+    overflow-y: auto;
+
+    border-radius: 20px;
+
+    background: white;
+
+    box-shadow:
+        0 25px 60px
+        rgba(15, 23, 42, 0.2);
+}
+
+.payment-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    padding: 25px 28px;
+
+    border-bottom: 1px solid #edf2f7;
+}
+
+.payment-modal-header span {
+    color: #0f9d8c;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1.3px;
+}
+
+.payment-modal-header h2 {
+    margin: 5px 0 0;
+
+    color: #102a43;
+
+    font-size: 21px;
+}
+
+.payment-close-button {
+    width: 34px;
+    height: 34px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #f1f5f9;
+
+    color: #52606d;
+
+    font-size: 22px;
+
+    cursor: pointer;
+}
+
+.payment-close-button:hover {
+    background: #e2e8f0;
+}
+
+.payment-dealer-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+
+    margin: 22px 28px;
+
+    padding: 17px;
+
+    border-radius: 12px;
+
+    background: #f8fafc;
+}
+
+.payment-dealer-info div {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.payment-dealer-info span {
+    color: #718096;
+
+    font-size: 11px;
+}
+
+.payment-dealer-info strong {
+    color: #102a43;
+
+    font-size: 15px;
+}
+
+.payment-outstanding {
+    color: #d97706 !important;
+}
+
+.payment-form {
+    padding: 0 28px 28px;
+}
+
+.payment-field {
+    margin-bottom: 18px;
+}
+
+.payment-field label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #183b56;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.payment-field input,
+.payment-field textarea {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 13px 14px;
+
+    border: 1px solid #d6e0e7;
+
+    border-radius: 10px;
+
+    background: #f9fbfc;
+
+    color: #102a43;
+
+    font-size: 14px;
+
+    outline: none;
+}
+
+.payment-field input:focus,
+.payment-field textarea:focus {
+    border-color: #0f9d8c;
+
+    background: white;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(15, 157, 140, 0.1);
+}
+
+.payment-field textarea {
+    resize: vertical;
+}
+
+.payment-money-input {
+    position: relative;
+}
+
+.payment-money-input > span {
+    position: absolute;
+
+    left: 14px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #64748b;
+
+    font-weight: 700;
+}
+
+.payment-money-input input {
+    padding-left: 32px;
+}
+
+.payment-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+.payment-cancel-button,
+.payment-save-button {
+    padding: 12px 18px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.payment-cancel-button {
+    border: 1px solid #d6e0e7;
+
+    background: white;
+
+    color: #52606d;
+}
+
+.payment-save-button {
+    border: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0f766e,
+            #0d9488
+        );
+
+    color: white;
+}
+
+.payment-save-button:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+.paid-label {
+    display: inline-block;
+
+    padding: 7px 10px;
+
+    border-radius: 20px;
+
+    background: #e7f7f4;
+
+    color: #087f72;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+
+    .payment-modal-overlay {
+        padding: 12px;
+    }
+
+    .payment-modal-header {
+        padding: 20px;
+    }
+
+    .payment-form {
+        padding: 0 20px 20px;
+    }
+
+    .payment-dealer-info {
+        margin: 18px 20px;
+
+        grid-template-columns: 1fr;
+    }
+
+    .payment-actions {
+        flex-direction: column-reverse;
+    }
+
+    .payment-cancel-button,
+    .payment-save-button {
+        width: 100%;
+    }
+}

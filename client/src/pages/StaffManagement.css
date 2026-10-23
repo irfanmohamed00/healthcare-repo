@@ -1,0 +1,265 @@
+.staff-management-page {
+    min-height: 100vh;
+    padding: 45px 50px;
+    background: #f5f7fa;
+    color: #172b2f;
+}
+
+.staff-management-header {
+    margin-bottom: 32px;
+}
+
+.staff-management-label {
+    color: #0f9d8c;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.staff-management-header h1 {
+    margin: 7px 0;
+    font-size: 32px;
+    color: #102a43;
+}
+
+.staff-management-header p {
+    margin: 0;
+    color: #718096;
+}
+
+.staff-management-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.35fr)
+        minmax(320px, 0.65fr);
+    gap: 25px;
+}
+
+.staff-form-card,
+.staff-info-card {
+    background: white;
+    border: 1px solid #e4e9ef;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow:
+        0 8px 25px rgba(15, 23, 42, 0.05);
+}
+
+.staff-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.staff-form-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e7f7f4;
+    color: #0f9d8c;
+
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.staff-card-heading h2,
+.staff-info-card h2 {
+    margin: 0;
+    color: #102a43;
+    font-size: 21px;
+}
+
+.staff-card-heading p,
+.staff-info-card > p {
+    margin: 5px 0 0;
+    color: #718096;
+    font-size: 14px;
+}
+
+.staff-input-group {
+    margin-bottom: 20px;
+}
+
+.staff-input-group label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #183b56;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.staff-input-group input {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 14px 15px;
+
+    border: 1px solid #d6e0e7;
+    border-radius: 11px;
+
+    background: #f9fbfc;
+
+    color: #102a43;
+    font-size: 15px;
+
+    outline: none;
+
+    transition: 0.2s;
+}
+
+.staff-input-group input:focus {
+    border-color: #0f9d91;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(15, 157, 145, 0.12);
+
+    background: white;
+}
+
+.staff-create-button {
+    width: 100%;
+
+    border: none;
+    border-radius: 11px;
+
+    padding: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0f766e,
+            #0d9488
+        );
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.staff-create-button:hover {
+    transform: translateY(-1px);
+}
+
+.staff-create-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.staff-message {
+    margin-top: 18px;
+    padding: 12px 14px;
+
+    border-radius: 10px;
+
+    background: #eefaf7;
+    color: #087f72;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.staff-info-card {
+    background:
+        linear-gradient(
+            145deg,
+            #102a43,
+            #0f766e
+        );
+
+    border: none;
+    color: white;
+}
+
+.staff-info-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.staff-info-card h2 {
+    margin-top: 10px;
+    color: white;
+}
+
+.staff-info-card > p {
+    color: rgba(255, 255, 255, 0.72);
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.staff-permission {
+    display: flex;
+    gap: 12px;
+
+    padding: 15px 0;
+
+    border-top:
+        1px solid
+        rgba(255, 255, 255, 0.12);
+}
+
+.staff-permission > span {
+    width: 28px;
+    height: 28px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    color: #8ef0d6;
+
+    font-weight: 800;
+}
+
+.staff-permission strong {
+    display: block;
+    font-size: 14px;
+}
+
+.staff-permission p {
+    margin: 4px 0 0;
+
+    color: rgba(255, 255, 255, 0.62);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.staff-permission.disabled > span {
+    color: #ffb4a2;
+}
+
+.staff-permission.disabled strong {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+@media (max-width: 900px) {
+
+    .staff-management-page {
+        padding: 30px 20px;
+    }
+
+    .staff-management-grid {
+        grid-template-columns: 1fr;
+    }
+}

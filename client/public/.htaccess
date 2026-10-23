@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# Don't rewrite index.html itself
+RewriteRule ^index\.html$ - [L]
+
+# Don't rewrite existing files
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+
+# Don't rewrite existing directories
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Send React routes to index.html
+RewriteRule ^ index.html [L]
