@@ -12,3 +12,4 @@ server/dist/
 
 .DS_Store
 Thumbs.db
+dist/

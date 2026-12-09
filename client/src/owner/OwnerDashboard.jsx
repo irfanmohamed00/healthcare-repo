@@ -187,6 +187,10 @@ function OwnerDashboard() {
     const [selectedDealerBranch, setSelectedDealerBranch] =
         useState("all");
 
+    // Search dealer records by dealer name.
+    const [dealerSearch, setDealerSearch] =
+        useState("");
+
     // ========================================
     // DEALER PAYMENT
     // ========================================
@@ -334,7 +338,8 @@ const [dealerBranches, setDealerBranches] =
     const loadDealerCredits = useCallback(async (
     requestedPage = 1,
     requestedLimit = 50,
-    requestedBranch = "all"
+    requestedBranch = "all",
+    requestedSearch = ""
 ) => {
     try {
         setLoading(true);
@@ -392,6 +397,10 @@ const [dealerBranches, setDealerBranches] =
                 "branch",
                 requestedBranch
             );
+        }
+
+        if (requestedSearch.trim()) {
+            params.set("search", requestedSearch.trim());
         }
 
         const data = await apiFetch(
@@ -884,6 +893,68 @@ const [dealerBranches, setDealerBranches] =
     // LOAD DASHBOARD
     // ========================================
 
+    // Monthly cleanup reminder / completion notice (owner dashboard only).
+    // This GET endpoint only reads status; it never starts deletion.
+    useEffect(() => {
+        let cancelled = false;
+
+        const checkCleanupStatus = async () => {
+            try {
+                const token = localStorage.getItem("token");
+                if (!token) return;
+
+                const status = await apiFetch("/api/cleanup/status", {
+                    method: "GET",
+                    headers: { Authorization: `Bearer ${token}` },
+                });
+
+                if (cancelled) return;
+
+                const today = new Date().toLocaleDateString("en-CA", {
+                    timeZone: "Asia/Kolkata",
+                });
+
+                if (status.reminderDue) {
+                    const reminderKey = `cleanup-reminder-${today}`;
+                    if (localStorage.getItem(reminderKey) !== "shown") {
+                        window.alert(
+                            `MONTHLY DATA CLEANUP REMINDER\n\n` +
+                            `Scheduled cleanup date: ${status.scheduledDate}\n` +
+                            `Data month: ${status.targetMonthLabel}\n\n` +
+                            `On the scheduled date, all Daily Entry records from ${status.targetMonthLabel} will be permanently deleted. ` +
+                            `Only fully paid Dealer Credit records from that month will be deleted. ` +
+                            `Unpaid and partially paid credits will be kept.\n\n` +
+                            `No records have been deleted by this reminder.`
+                        );
+                        localStorage.setItem(reminderKey, "shown");
+                    }
+                }
+
+                if (status.latestRun?.completedAt) {
+                    const completedDate = new Date(status.latestRun.completedAt)
+                        .toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+                    const completionKey = `cleanup-completed-${status.latestRun.cycleKey}`;
+                    if (localStorage.getItem(completionKey) !== "shown") {
+                        window.alert(
+                            `MONTHLY DATA CLEANUP COMPLETED\n\n` +
+                            `Data month: ${status.latestRun.targetMonthLabel}\n` +
+                            `Completed: ${completedDate}\n\n` +
+                            `Daily entries deleted: ${status.latestRun.dailyEntriesDeleted}\n` +
+                            `Fully paid Dealer Credits deleted: ${status.latestRun.fullyPaidDealerCreditsDeleted}\n\n` +
+                            `Unpaid and partially paid Dealer Credits were preserved.`
+                        );
+                        localStorage.setItem(completionKey, "shown");
+                    }
+                }
+            } catch (error) {
+                console.error("Monthly cleanup status check failed:", error);
+            }
+        };
+
+        checkCleanupStatus();
+        return () => { cancelled = true; };
+    }, []);
+
     // Initial dashboard data. The loaders are stable callbacks,
     // so this effect runs once when the dashboard mounts.
     // Initial dashboard data load is intentional.
@@ -924,16 +995,22 @@ const [dealerBranches, setDealerBranches] =
             return;
         }
 
-        loadDealerCredits(
-            dealerPage,
-            dealerPageSize,
-            selectedDealerBranch
-        );
+        const timer = setTimeout(() => {
+            loadDealerCredits(
+                dealerPage,
+                dealerPageSize,
+                selectedDealerBranch,
+                dealerSearch
+            );
+        }, dealerSearch.trim() ? 300 : 0);
+
+        return () => clearTimeout(timer);
     }, [
         activePage,
         selectedDealerBranch,
         dealerPage,
         dealerPageSize,
+        dealerSearch,
         loadDealerCredits,
     ]);
 
@@ -942,7 +1019,8 @@ const [dealerBranches, setDealerBranches] =
         loadDealerCredits(
             dealerPage,
             dealerPageSize,
-            selectedDealerBranch
+            selectedDealerBranch,
+            dealerSearch
         ),
         loadDailyEntries(dailyPage, dailyPageSize),
         loadStaff(),
@@ -1033,7 +1111,7 @@ const [dealerBranches, setDealerBranches] =
 
             closePayment();
 
-            await loadDealerCredits(dealerPage, dealerPageSize, selectedDealerBranch);
+            await loadDealerCredits(dealerPage, dealerPageSize, selectedDealerBranch, dealerSearch);
 
         } catch (error) {
 
@@ -5188,6 +5266,56 @@ const exportMonthlyWord = async () => {
                         }}
                     >
                         <label
+                            htmlFor="dealer-search-input"
+                            style={{
+                                fontWeight: "700",
+                                color: "#183b56",
+                                fontSize: "13px",
+                            }}
+                        >
+                            Search Dealer
+                        </label>
+
+                        <input
+                            id="dealer-search-input"
+                            type="search"
+                            value={dealerSearch}
+                            onChange={(e) => {
+                                setDealerSearch(e.target.value);
+                                setDealerPage(1);
+                            }}
+                            placeholder="Enter dealer name..."
+                            style={{
+                                padding: "10px 14px",
+                                minWidth: "220px",
+                                border: "1px solid #cbd5e1",
+                                borderRadius: "10px",
+                                background: "white",
+                                color: "#102a43",
+                                outline: "none",
+                            }}
+                        />
+
+                        {dealerSearch && (
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setDealerSearch("");
+                                    setDealerPage(1);
+                                }}
+                                style={{
+                                    padding: "10px 12px",
+                                    border: "1px solid #cbd5e1",
+                                    borderRadius: "10px",
+                                    background: "white",
+                                    cursor: "pointer",
+                                }}
+                            >
+                                Clear
+                            </button>
+                        )}
+
+                        <label
                             htmlFor="dealer-branch-filter-details"
                             style={{
                                 fontWeight: "700",
@@ -5246,7 +5374,9 @@ const exportMonthlyWord = async () => {
                 ) : filteredDealerCredits.length === 0 ? (
 
                     <div className="owner-empty">
-                        No dealer records available.
+                        {dealerSearch.trim()
+                            ? `No dealer records found for "${dealerSearch.trim()}".`
+                            : "No dealer records available."}
                     </div>
 
                 ) : (
